@@ -1,15 +1,10 @@
-CREATE DATABASE IF NOT EXISTS posyandu_mawar
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE posyandu_mawar;
-
 CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nama VARCHAR(100) NOT NULL,
   username VARCHAR(50) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,
   role ENUM('admin','kader') NOT NULL DEFAULT 'kader',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE KEY uq_balita_nik (nik)
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 INSERT INTO users (nama, username, password, role)
@@ -43,7 +38,7 @@ CREATE TABLE IF NOT EXISTS balita (
   lulus_manual TINYINT(1) NOT NULL DEFAULT 0,
   nama_ortu VARCHAR(100),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE KEY uq_lansia_nik (nik)
+  UNIQUE KEY uq_balita_nik (nik)
 );
 
 CREATE TABLE IF NOT EXISTS lansia (
@@ -59,7 +54,8 @@ CREATE TABLE IF NOT EXISTS lansia (
   nomor_hp_pendamping VARCHAR(20) NULL,
   status ENUM('aktif','meninggal','selesai') NOT NULL DEFAULT 'aktif',
   tanggal_wafat DATE NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_lansia_nik (nik)
 );
 
 CREATE OR REPLACE VIEW v_balita AS

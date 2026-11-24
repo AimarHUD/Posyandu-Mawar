@@ -1,4 +1,11 @@
 <?php
+date_default_timezone_set('Asia/Jakarta');
+
+session_set_cookie_params([
+  'httponly' => true,
+  'secure'   => !empty($_SERVER['HTTPS']),
+  'samesite' => 'Lax',
+]);
 session_start();
 
 $localConfig = __DIR__ . '/config.local.php';
@@ -16,3 +23,4 @@ $pdo = new PDO(
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
   ]
 );
+$pdo->exec("SET time_zone = '+07:00'");

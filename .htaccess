@@ -1,0 +1,4 @@
+# Blokir file yang tidak boleh diunduh lewat browser
+<FilesMatch "^(config\.local\.php|.*\.sql|.*\.md|.*\.log)$">
+  Require all denied
+</FilesMatch>
